@@ -30,6 +30,24 @@
       header img { height: 48px !important; }
       nav { padding: 0 8px !important; }
     }
+      /* Top bar: fit narrow phones, never wider than the screen */
+    html, body { overflow-x: clip; }
+    .topnav-tabs { min-width: 0; }
+    .topnav-tabs > button { min-width: 0; }
+    @media (max-width: 480px) {
+      .topnav { padding: 8px 8px !important; gap: 6px !important; }
+      .topnav-tabs { gap: 6px !important; }
+      .topnav-tabs > button { flex: 0 1 auto !important; padding-left: 9px !important; padding-right: 9px !important; }
+      .topnav-tabs > button.big-tab { font-size: 15px !important; }
+    }
+    @media (max-width: 360px) {
+      .topnav-tabs > button { padding-left: 6px !important; padding-right: 6px !important; }
+      .topnav-tabs > button.big-tab { font-size: 14px !important; }
+    }
+    @media (max-width: 429px) {
+      .specials-btn { padding: 8px 11px !important; }
+      .specials-label { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -799,8 +817,8 @@ function App() {
     ),
 
     e('div', { style: { position: 'sticky', top: 0, zIndex: 50 }},
-      e('nav', { style: { background: theme.navBg, borderBottom: '1px solid ' + theme.navBorder, padding: '10px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }},
-        e('div', { style: { display: 'flex', gap: '10px', flex: 1 }},
+      e('nav', { className: 'topnav', style: { background: theme.navBg, borderBottom: '1px solid ' + theme.navBorder, padding: '10px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }},
+        e('div', { className: 'topnav-tabs', style: { display: 'flex', gap: '10px', flex: 1 }},
           (() => {
             const tabBtn = (key, label, time) => e('button', {
               key,
