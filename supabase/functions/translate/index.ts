@@ -50,12 +50,13 @@ async function translateGoogle(text: string, targetLang: string): Promise<string
 }
 
 const DEEPL_LANGS: Record<string, string> = {
-  en: "EN-GB", es: "ES", fr: "FR", de: "DE"
+  en: "EN-GB", es: "ES", fr: "FR", de: "DE", pt: "PT-PT"
 };
 const ASIAN_LANGS = ["zh", "ja"];
 
 const LANG_NAMES: Record<string, string> = {
-  en: "English", es: "Spanish", fr: "French", de: "German", zh: "Chinese (Simplified)", ja: "Japanese"
+  en: "English", es: "Spanish", fr: "French", de: "German", zh: "Chinese (Simplified)", ja: "Japanese",
+  pt: "European Portuguese"
 };
 
 async function refineFoodTranslations(
@@ -86,7 +87,8 @@ async function refineFoodTranslations(
 3. Preserve the original register (formal, casual, promotional, etc.).
 4. Consider the whole sentence for context — do NOT rely on direct dictionary lookups.
 5. Keep descriptions concise and appetizing, suitable for a restaurant menu.
-6. Return ONLY the refined translations in the exact XML format requested, no extra text.`,
+6. The <pt> translation must be European Portuguese as spoken in Portugal (e.g. "sumo", "natas", "estaladiço"), never Brazilian Portuguese.
+7. Return ONLY the refined translations in the exact XML format requested, no extra text.`,
         messages: [{
           role: "user",
           content: `Original Italian: "${originalIt}"

@@ -6,8 +6,11 @@
   python menu_drafts/apply_menu.py --rollback F  ripristina il menu da un backup creato da --go
 
 Opzione: --draft FILE (predefinito: menu_drafts/autunno_inverno_2026.json)
-Tocca solo le categorie cucina della modalità indicata nella bozza ("default" = Borgo).
-Bar, cocktail, distillati, menu hotel, speciali e coperto restano invariati.
+Tocca solo le categorie cucina dei menu elencati in "modes" nella bozza
+("default" = Borgo, "sunday" = Hotel; il numero è lo scarto sommato agli id).
+Bar, cocktail, distillati, speciali e coperto restano invariati.
+"frozen": true su un piatto = contiene un ingrediente surgelato, segnato con * nel nome;
+le pagine mostrano la nota "* Prodotto surgelato all'origine" sotto la legenda allergeni.
 """
 import datetime, io, json, pathlib, sys, urllib.request
 
@@ -18,32 +21,52 @@ KEY = "sb_publishable__xWtEGf1yvEjt8gy_RGV_g_-OkLGkcX"
 PIN_HASH = "8beedb9068239aa2e47b1d31c551e5cd5ce5fb1daad51479a136a2af677e06ed"
 KITCHEN = ["appetizers", "primi", "secondi", "contorni", "dessert"]
 LABELS = {"appetizers": "Antipasti", "primi": "Primi", "secondi": "Secondi", "contorni": "Contorni", "dessert": "Dolci"}
+MODE_LABELS = {"default": "Borgo", "sunday": "Hotel"}
 # Reg. UE 1169/2011, allegato II -> chiavi allergeni usate dal sito
 EU = {1: "gluten", 2: "crustaceans", 3: "eggs", 4: "fish", 5: "peanuts", 6: "soy", 7: "dairy",
       8: "nuts", 9: "celery", 10: "mustard", 11: "sesame", 12: "sulfites", 13: "lupin", 14: "molluscs"}
+DEFAULT_DRAFT = HERE / "autunno_inverno_2026.json"
 
 
 def arg(name):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
 
 
-def load_draft():
-    path = pathlib.Path(arg("--draft") or HERE / "autunno_inverno_2026.json")
+def load_draft(path=None):
+    path = pathlib.Path(path or arg("--draft") or DEFAULT_DRAFT)
     return path, json.load(io.open(path, encoding="utf-8"))
 
 
-def build_items(draft):
+def modes_of(draft):
+    return draft.get("modes") or {draft.get("mode", "default"): 0}
+
+
+def build_items(draft, offset=0):
     out = {}
     for cat in KITCHEN:
         items = []
         for d in draft["categories"].get(cat, []):
             allergens = [EU[n] for n in d.get("eu", [])] + list(d.get("extra", []))
-            item = {"id": d["id"], "name": d["name"], "price": d["price"], "allergens": allergens, "image": ""}
+            item = {"id": d["id"] + offset, "name": d["name"], "price": d["price"], "allergens": allergens, "image": ""}
             if d.get("description"):
                 item["description"] = d["description"]
+            if d.get("frozen"):
+                item["frozen"] = True  # contains a frozen ingredient, marked with * in the name
             items.append(item)
         out[cat] = items
     return out
+
+
+def build_all(draft):
+    return {mode: build_items(draft, off) for mode, off in modes_of(draft).items()}
+
+
+def merged_menu(live_menu, draft):
+    """The full menu as it will be once the draft is published."""
+    menu = json.loads(json.dumps(live_menu))
+    for mode, new in build_all(draft).items():
+        menu[mode] = {**menu.get(mode, {}), **new}
+    return menu
 
 
 def get_row():
@@ -61,31 +84,33 @@ def save(menu, specials):
         raise SystemExit(f"Salvataggio fallito: {res}")
 
 
-def check_ids(new, menu, mode):
+def check_ids(new_by_mode, menu):
     """New ids must be unique and must not collide with items outside the replaced categories."""
-    ids = [i["id"] for items in new.values() for i in items]
+    ids = [i["id"] for new in new_by_mode.values() for items in new.values() for i in items]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         raise SystemExit(f"Id duplicati nella bozza: {sorted(dupes)}")
     taken = set()
     for m in ("default", "sunday"):
         for cat, items in menu.get(m, {}).items():
-            if isinstance(items, list) and not (m == mode and cat in KITCHEN):
+            if isinstance(items, list) and not (m in new_by_mode and cat in KITCHEN):
                 taken |= {i.get("id") for i in items}
     clash = sorted(set(ids) & taken)
     if clash:
         raise SystemExit(f"Id già usati altrove nel menu: {clash}. Cambiali nella bozza.")
 
 
-def show(new, live, mode):
-    for cat in KITCHEN:
-        old = [i["name"]["it"] for i in live["menu"][mode].get(cat, []) if i.get("type") != "subcategory"]
-        print(f"\n== {LABELS[cat]}: {len(old)} piatti ora -> {len(new[cat])} nella bozza")
-        for i in new[cat]:
-            al = ", ".join(i["allergens"]) or "-"
-            print(f"   + €{i['price']:<3} {i['name']['it']}   [{al}]")
-        for n in old:
-            print(f"   - {n}")
+def show(new_by_mode, live):
+    for mode, new in new_by_mode.items():
+        print(f"\n######## Menu {MODE_LABELS.get(mode, mode)} ########")
+        for cat in KITCHEN:
+            old = [i["name"]["it"] for i in live["menu"][mode].get(cat, []) if i.get("type") != "subcategory"]
+            print(f"\n== {LABELS[cat]}: {len(old)} piatti ora -> {len(new[cat])} nella bozza")
+            for i in new[cat]:
+                al = ", ".join(i["allergens"]) or "-"
+                print(f"   + €{i['price']:<3} {i['name']['it']}   [{al}]")
+            for n in old:
+                print(f"   - {n}")
 
 
 def preview(new, draft_path, mode):
@@ -135,16 +160,16 @@ def main():
         return
 
     draft_path, draft = load_draft()
-    mode = draft.get("mode", "default")
-    new = build_items(draft)
+    new_by_mode = build_all(draft)
     live = get_row()
-    check_ids(new, live["menu"], mode)
+    check_ids(new_by_mode, live["menu"])
 
     if "--preview" in sys.argv:
-        preview(new, draft_path, mode)
+        first = next(iter(new_by_mode))
+        preview(new_by_mode[first], draft_path, first)
         return
 
-    show(new, live, mode)
+    show(new_by_mode, live)
     if "--go" not in sys.argv:
         print("\nControllo completato: niente è stato salvato. Per pubblicare: --go")
         return
@@ -155,16 +180,16 @@ def main():
     io.open(backup, "w", encoding="utf-8").write(json.dumps(live, ensure_ascii=False, indent=1))
     print("\nBackup:", backup)
 
-    menu = json.loads(json.dumps(live["menu"]))  # copy: keep `live` untouched for the checks below
-    menu[mode] = {**menu[mode], **new}
-    save(menu, live.get("specials"))
+    save(merged_menu(live["menu"], draft), live.get("specials"))
 
     after = get_row()
-    ok = all(json.dumps(after["menu"][mode][c], sort_keys=True) == json.dumps(new[c], sort_keys=True) for c in KITCHEN)
-    others = all(json.dumps(after["menu"][mode][k]) == json.dumps(live["menu"][mode][k]) for k in after["menu"][mode] if k not in KITCHEN)
-    print("Pubblicato:", "OK" if ok else "ERRORE: verificare")
-    print("Bar/cocktail/distillati invariati:", others)
-    print("Menu hotel invariato:", mode == "sunday" or json.dumps(after["menu"]["sunday"]) == json.dumps(live["menu"]["sunday"]))
+    for mode, new in new_by_mode.items():
+        ok = all(json.dumps(after["menu"][mode][c], sort_keys=True) == json.dumps(new[c], sort_keys=True) for c in KITCHEN)
+        bar = all(json.dumps(after["menu"][mode][k]) == json.dumps(live["menu"][mode][k]) for k in after["menu"][mode] if k not in KITCHEN)
+        print(f"Menu {MODE_LABELS.get(mode, mode)}: cucina {'OK' if ok else 'ERRORE: verificare'} · bar invariato: {bar}")
+    for mode in ("default", "sunday"):
+        if mode not in new_by_mode:
+            print(f"Menu {MODE_LABELS[mode]} invariato:", json.dumps(after["menu"][mode]) == json.dumps(live["menu"][mode]))
     print("Coperto e speciali invariati:", after["menu"].get("_coperto") == live["menu"].get("_coperto") and after.get("specials") == live.get("specials"))
     print(f"Per annullare: python menu_drafts/apply_menu.py --rollback \"{backup}\"")
 

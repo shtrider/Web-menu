@@ -134,7 +134,7 @@ const CATS = [
   { key: 'caffetteria', it: 'Caffetteria' }
 ];
 const DEFAULT_SPIRITS = [
-  { id: 150, type: 'subcategory', name: { it: 'Gin', en: 'Gin', es: 'Ginebra', fr: 'Gin', de: 'Gin', zh: '金酒', ja: 'ジン' } },
+  { id: 150, type: 'subcategory', name: { it: 'Gin', en: 'Gin', es: 'Ginebra', fr: 'Gin', de: 'Gin', zh: '金酒', ja: 'ジン', pt: 'Gin' } },
   { id: 151, name: { it: 'Beefeater London Dry' }, price: 7, price2: 10, price2Label: 'G&T', allergens: [], origin: 'London, England', alcPercent: 40, image: '' },
   { id: 152, name: { it: 'Beefeater 24' }, price: 8, price2: 13, price2Label: 'G&T', allergens: [], origin: 'London, England', alcPercent: 45, image: '' },
   { id: 153, name: { it: 'Malfy Originale' }, price: 8, price2: 13, price2Label: 'G&T', allergens: [], origin: 'Torino, Italia', alcPercent: 41, image: '' },
@@ -145,25 +145,25 @@ const DEFAULT_SPIRITS = [
   { id: 158, name: { it: 'Gin Ki No Bi' }, price: 10, price2: 18, price2Label: 'G&T', allergens: [], origin: 'Kyoto, Giappone', alcPercent: 45.7, image: '' },
   { id: 159, name: { it: 'Monkey 47' }, price: 10, price2: 18, price2Label: 'G&T', allergens: [], origin: 'Black Forest, Germania', alcPercent: 47, image: '' },
   { id: 160, name: { it: 'Gin Mare' }, price: 10, price2: 18, price2Label: 'G&T', allergens: [], origin: 'Vilanova, Spagna', alcPercent: 42.7, image: '' },
-  { id: 161, type: 'subcategory', name: { it: 'Vodka', en: 'Vodka', es: 'Vodka', fr: 'Vodka', de: 'Wodka', zh: '伏特加', ja: 'ウォッカ' } },
+  { id: 161, type: 'subcategory', name: { it: 'Vodka', en: 'Vodka', es: 'Vodka', fr: 'Vodka', de: 'Wodka', zh: '伏特加', ja: 'ウォッカ', pt: 'Vodka' } },
   { id: 162, name: { it: 'Absolut' }, price: 8, allergens: [], origin: 'Åhus, Svezia', alcPercent: 40, image: '' },
   { id: 163, name: { it: 'Grey Goose' }, price: 9, allergens: [], origin: 'Cognac, Francia', alcPercent: 40, image: '' },
-  { id: 164, type: 'subcategory', name: { it: 'Rum', en: 'Rum', es: 'Ron', fr: 'Rhum', de: 'Rum', zh: '朗姆酒', ja: 'ラム' } },
+  { id: 164, type: 'subcategory', name: { it: 'Rum', en: 'Rum', es: 'Ron', fr: 'Rhum', de: 'Rum', zh: '朗姆酒', ja: 'ラム', pt: 'Rum' } },
   { id: 165, name: { it: 'Havana Club Blanco' }, price: 7, allergens: [], origin: 'Cuba', alcPercent: 40, image: '' },
   { id: 166, name: { it: 'Havana Club Añejo 7' }, price: 9, allergens: [], origin: 'Cuba', alcPercent: 40, image: '' },
   { id: 167, name: { it: 'Bumbu Rum' }, price: 10, allergens: [], origin: 'Barbados', alcPercent: 40, image: '' },
   { id: 168, name: { it: 'Don Papa 7Y' }, price: 9, allergens: [], origin: 'Filippine', alcPercent: 40, image: '' },
-  { id: 169, type: 'subcategory', name: { it: 'Tequila & Mezcal', en: 'Tequila & Mezcal', es: 'Tequila y Mezcal', fr: 'Tequila & Mezcal', de: 'Tequila & Mezcal', zh: '龙舌兰和梅斯卡尔', ja: 'テキーラ＆メスカル' } },
+  { id: 169, type: 'subcategory', name: { it: 'Tequila & Mezcal', en: 'Tequila & Mezcal', es: 'Tequila y Mezcal', fr: 'Tequila & Mezcal', de: 'Tequila & Mezcal', zh: '龙舌兰和梅斯卡尔', ja: 'テキーラ＆メスカル', pt: 'Tequila e Mezcal' } },
   { id: 170, name: { it: 'Altos Blanco' }, price: 8, allergens: [], origin: 'Jalisco, Messico', alcPercent: 38, image: '' },
   { id: 171, name: { it: 'Altos Reposado' }, price: 8, allergens: [], origin: 'Jalisco, Messico', alcPercent: 38, image: '' },
-  { id: 172, type: 'subcategory', name: { it: 'Whisky', en: 'Whisky', es: 'Whisky', fr: 'Whisky', de: 'Whisky', zh: '威士忌', ja: 'ウイスキー' } },
+  { id: 172, type: 'subcategory', name: { it: 'Whisky', en: 'Whisky', es: 'Whisky', fr: 'Whisky', de: 'Whisky', zh: '威士忌', ja: 'ウイスキー', pt: 'Whisky' } },
   { id: 173, name: { it: 'Jameson' }, price: 8, allergens: [], origin: 'Midleton, Irlanda', alcPercent: 40, image: '' },
   { id: 174, name: { it: "Ballantine's" }, price: 8, allergens: [], origin: 'Dumbarton, Scozia', alcPercent: 40, image: '' },
   { id: 175, name: { it: 'Glenlivet 12Y' }, price: 10, allergens: [], origin: 'Speyside, Scozia', alcPercent: 40, image: '' },
   { id: 176, name: { it: 'Four Roses' }, price: 8, allergens: [], origin: 'Lawrenceburg, Kentucky', alcPercent: 40, image: '' },
   { id: 177, name: { it: 'Maker\'s Mark' }, price: 8, allergens: [], origin: 'Loretto, Kentucky', alcPercent: 45, image: '' },
   { id: 178, name: { it: 'Laphroaig 10Y' }, price: 8, allergens: [], origin: 'Islay, Scozia', alcPercent: 40, image: '' },
-  { id: 179, type: 'subcategory', name: { it: 'Vermouth & Aperitivo', en: 'Vermouth & Aperitif', es: 'Vermut y Aperitivo', fr: 'Vermouth & Apéritif', de: 'Wermut & Aperitif', zh: '味美思和开胃酒', ja: 'ベルモット＆アペリティーヴォ' } },
+  { id: 179, type: 'subcategory', name: { it: 'Vermouth & Aperitivo', en: 'Vermouth & Aperitif', es: 'Vermut y Aperitivo', fr: 'Vermouth & Apéritif', de: 'Wermut & Aperitif', zh: '味美思和开胃酒', ja: 'ベルモット＆アペリティーヴォ', pt: 'Vermute e Aperitivo' } },
   { id: 180, name: { it: 'Lillet Blanc' }, price: 8, allergens: ['sulfites'], origin: 'Podensac, Francia', alcPercent: 17, image: '' },
   { id: 181, name: { it: 'Lillet Rouge' }, price: 8, allergens: ['sulfites'], origin: 'Podensac, Francia', alcPercent: 17, image: '' },
   { id: 182, name: { it: 'Lillet Rosé' }, price: 8, allergens: ['sulfites'], origin: 'Podensac, Francia', alcPercent: 17, image: '' },
@@ -171,7 +171,7 @@ const DEFAULT_SPIRITS = [
   { id: 184, name: { it: 'Campari' }, price: 5, allergens: [], origin: 'Milano, Italia', alcPercent: 25, image: '' },
   { id: 185, name: { it: 'Aperol' }, price: 5, allergens: [], origin: 'Padova, Italia', alcPercent: 11, image: '' },
   { id: 186, name: { it: 'Select' }, price: 5, allergens: [], origin: 'Venezia, Italia', alcPercent: 17.5, image: '' },
-  { id: 187, type: 'subcategory', name: { it: 'Liquori', en: 'Liqueurs', es: 'Licores', fr: 'Liqueurs', de: 'Liköre', zh: '利口酒', ja: 'リキュール' } },
+  { id: 187, type: 'subcategory', name: { it: 'Liquori', en: 'Liqueurs', es: 'Licores', fr: 'Liqueurs', de: 'Liköre', zh: '利口酒', ja: 'リキュール', pt: 'Licores' } },
   { id: 188, name: { it: 'Kahlua' }, price: 7, allergens: [], origin: 'Veracruz, Messico', alcPercent: 20, image: '' },
   { id: 189, name: { it: 'Italicus Bergamotto' }, price: 9, allergens: [], origin: 'Torino, Italia', alcPercent: 20, image: '' },
   { id: 190, name: { it: 'Cointreau' }, price: 8, allergens: [], origin: 'Angers, Francia', alcPercent: 40, image: '' },
@@ -195,22 +195,22 @@ const DEFAULT_AMARI = [
   { id: 211, name: { it: 'Brandy Vecchia Romagna' }, price: 8, allergens: [], origin: 'Faenza, Italia', alcPercent: 38, image: '' }
 ];
 const DEFAULT_CAFFETTERIA = [
-  { id: 220, name: { it: 'Caffè', en: 'Espresso', es: 'Café', fr: 'Café', de: 'Espresso', zh: '浓缩咖啡', ja: 'エスプレッソ' }, price: 1.5, allergens: [], image: '' },
-  { id: 221, name: { it: 'Cappuccino', en: 'Cappuccino', es: 'Capuchino', fr: 'Cappuccino', de: 'Cappuccino', zh: '卡布奇诺', ja: 'カプチーノ' }, price: 2, allergens: ['dairy'], image: '' },
-  { id: 222, name: { it: 'Americano', en: 'Americano', es: 'Americano', fr: 'Americano', de: 'Americano', zh: '美式咖啡', ja: 'アメリカーノ' }, price: 1.5, allergens: [], image: '' },
-  { id: 223, name: { it: 'Caffè Latte', en: 'Caffè Latte', es: 'Café con Leche', fr: 'Café au Lait', de: 'Milchkaffee', zh: '拿铁咖啡', ja: 'カフェラテ' }, price: 2, allergens: ['dairy'], image: '' },
-  { id: 224, name: { it: 'Ginseng', en: 'Ginseng Coffee', es: 'Café de Ginseng', fr: 'Café au Ginseng', de: 'Ginseng Kaffee', zh: '人参咖啡', ja: 'ジンセンコーヒー' }, price: 2.5, allergens: [], image: '' },
-  { id: 225, name: { it: 'Orzo', en: 'Barley Coffee', es: 'Café de Cebada', fr: 'Café d\'Orge', de: 'Gerstenkaffee', zh: '大麦咖啡', ja: '麦コーヒー' }, price: 2, allergens: ['gluten'], image: '' }
+  { id: 220, name: { it: 'Caffè', en: 'Espresso', es: 'Café', fr: 'Café', de: 'Espresso', zh: '浓缩咖啡', ja: 'エスプレッソ', pt: 'Café' }, price: 1.5, allergens: [], image: '' },
+  { id: 221, name: { it: 'Cappuccino', en: 'Cappuccino', es: 'Capuchino', fr: 'Cappuccino', de: 'Cappuccino', zh: '卡布奇诺', ja: 'カプチーノ', pt: 'Cappuccino' }, price: 2, allergens: ['dairy'], image: '' },
+  { id: 222, name: { it: 'Americano', en: 'Americano', es: 'Americano', fr: 'Americano', de: 'Americano', zh: '美式咖啡', ja: 'アメリカーノ', pt: 'Americano' }, price: 1.5, allergens: [], image: '' },
+  { id: 223, name: { it: 'Caffè Latte', en: 'Caffè Latte', es: 'Café con Leche', fr: 'Café au Lait', de: 'Milchkaffee', zh: '拿铁咖啡', ja: 'カフェラテ', pt: 'Galão (Caffè Latte)' }, price: 2, allergens: ['dairy'], image: '' },
+  { id: 224, name: { it: 'Ginseng', en: 'Ginseng Coffee', es: 'Café de Ginseng', fr: 'Café au Ginseng', de: 'Ginseng Kaffee', zh: '人参咖啡', ja: 'ジンセンコーヒー', pt: 'Café de Ginseng' }, price: 2.5, allergens: [], image: '' },
+  { id: 225, name: { it: 'Orzo', en: 'Barley Coffee', es: 'Café de Cebada', fr: 'Café d\'Orge', de: 'Gerstenkaffee', zh: '大麦咖啡', ja: '麦コーヒー', pt: 'Café de Cevada' }, price: 2, allergens: ['gluten'], image: '' }
 ];
 const BAR_CATS = ['softdrinks', 'wine', 'beer', 'cocktails', 'spirits', 'amari', 'caffetteria'];
 const DEFAULT_COPERTO = {
   enabled: true, style: 2, price: 2.00,
-  text: { it: 'Pane e Servizio', en: 'Bread & Service', es: 'Pan y Servicio', fr: 'Pain et Service', de: 'Brot & Service', zh: '面包和服务费', ja: 'パン＆サービス' },
-  suffix: { it: 'a persona', en: 'per person', es: 'por persona', fr: 'par personne', de: 'pro Person', zh: '每人', ja: '一人当たり' }
+  text: { it: 'Pane e Servizio', en: 'Bread & Service', es: 'Pan y Servicio', fr: 'Pain et Service', de: 'Brot & Service', zh: '面包和服务费', ja: 'パン＆サービス', pt: 'Pão e Serviço' },
+  suffix: { it: 'a persona', en: 'per person', es: 'por persona', fr: 'par personne', de: 'pro Person', zh: '每人', ja: '一人当たり', pt: 'por pessoa' }
 };
 const COPERTO_STYLE_LABELS = ['', 'Footer strip', 'Sotto pills', 'Prima card', 'In legenda', 'Banner'];
-const LANGS = ['it', 'en', 'es', 'fr', 'de', 'zh', 'ja'];
-const FLAGS = { it: '🇮🇹', en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷', de: '🇩🇪', zh: '🇨🇳', ja: '🇯🇵' };
+const LANGS = ['it', 'en', 'es', 'fr', 'de', 'pt', 'zh', 'ja'];
+const FLAGS = { it: '🇮🇹', en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷', de: '🇩🇪', zh: '🇨🇳', ja: '🇯🇵', pt: '🇵🇹' };
 
 const ALLERGENS = {
   celery: 'Sedano', gluten: 'Glutine', crustaceans: 'Crostacei', eggs: 'Uova', fish: 'Pesce',
@@ -228,7 +228,7 @@ const FLAVOR_PROFILES = {
   tropicale: { color: '#00bcd4', it: 'Tropicale' }
 };
 
-const emptyLangs = () => ({ it: '', en: '', es: '', fr: '', de: '', zh: '', ja: '' });
+const emptyLangs = () => ({ it: '', en: '', es: '', fr: '', de: '', zh: '', ja: '', pt: '' });
 
 // --- PIN SCREEN ---
 const PinScreen = ({ onAuth }) => {
