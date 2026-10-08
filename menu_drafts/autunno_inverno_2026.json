@@ -28,13 +28,13 @@
           7
         ],
         "name": {
-          "it": "Polpette di manzo con salsa di pomodoro arrostito e stracciatella",
-          "en": "Beef meatballs with roasted tomato sauce and stracciatella",
-          "es": "Albóndigas de ternera con salsa de tomate asado y stracciatella",
-          "fr": "Boulettes de bœuf, sauce aux tomates rôties et stracciatella",
-          "de": "Rinderhackbällchen mit Sauce aus gerösteten Tomaten und Stracciatella",
-          "zh": "牛肉丸配烤番茄酱和斯特拉恰泰拉奶酪",
-          "ja": "牛肉のポルペッテ、ローストトマトソースとストラッチャテッラ"
+          "it": "Polpettine di manzo con salsa di pomodoro arrostito e stracciatella",
+          "en": "Mini beef meatballs with roasted tomato sauce and stracciatella",
+          "es": "Albondiguitas de ternera con salsa de tomate asado y stracciatella",
+          "fr": "Petites boulettes de bœuf, sauce aux tomates rôties et stracciatella",
+          "de": "Kleine Rinderhackbällchen mit Sauce aus gerösteten Tomaten und Stracciatella",
+          "zh": "迷你牛肉丸配烤番茄酱和斯特拉恰泰拉奶酪",
+          "ja": "牛肉のミニポルペッテ、ローストトマトソースとストラッチャテッラ"
         }
       },
       {
@@ -208,7 +208,7 @@
         "name": {
           "it": "Galletto alla diavola con contorno del giorno",
           "en": "Devilled spring chicken with side dish of the day",
-          "es": "Pollito a la diavola con guarnición del día",
+          "es": "Galletto a la diavola con guarnición del día",
           "fr": "Coquelet à la diable et accompagnement du jour",
           "de": "Stubenküken alla Diavola mit Beilage des Tages",
           "zh": "魔鬼风味烤春鸡配每日配菜",
