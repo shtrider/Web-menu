@@ -608,7 +608,6 @@ function App() {
   const [mainTab, setMainTab] = useState(() => {
     const now = new Date();
     const mins = now.getHours() * 60 + now.getMinutes();
-    if (mins >= 17 * 60 + 30 && mins < 19 * 60 + 30) return 'aperitivo';
     return 'kitchen';
   });
   const [subCategory, setSubCategory] = useState('appetizers');
@@ -621,7 +620,6 @@ function App() {
 
   const kitchenCats = ['appetizers', 'primi', 'secondi', 'contorni', 'dessert'];
   const barCats = ['softdrinks', 'wine', 'beer', 'cocktails', 'spirits', 'amari', 'caffetteria'];
-  const aperitivoCats = ['aperitivo'];
 
   const [nowTick, setNowTick] = useState(0);
   useEffect(() => {
@@ -735,8 +733,6 @@ function App() {
       setSubCategory('appetizers');
     } else if (mainTab === 'bar' && !barCats.includes(subCategory)) {
       setSubCategory('softdrinks');
-    } else if (mainTab === 'aperitivo' && !aperitivoCats.includes(subCategory)) {
-      setSubCategory('aperitivo');
     }
   }, [mainTab]);
 
@@ -858,8 +854,7 @@ function App() {
             );
             return [
               tabBtn('kitchen', lang === 'it' ? 'Cucina' : lang === 'es' ? 'Cocina' : lang === 'fr' ? 'Cuisine' : lang === 'de' ? 'Küche' : lang === 'zh' ? '厨房' : lang === 'ja' ? 'キッチン' : lang === 'pt' ? 'Cozinha' : 'Kitchen'),
-              tabBtn('bar', 'Bar'),
-              tabBtn('aperitivo', 'Aperitivo', '17:30–19:30')
+              tabBtn('bar', 'Bar')
             ];
           })()
         ),
@@ -887,7 +882,7 @@ function App() {
       ),
 
       e('div', { className: 'cat-pills', style: { display: 'flex', gap: '8px', padding: '12px 20px', background: theme.navBg, overflowX: 'auto', WebkitOverflowScrolling: 'touch', flexWrap: 'nowrap', borderBottom: '1px solid ' + theme.navBorder }},
-        (mainTab === 'kitchen' ? kitchenCats : mainTab === 'bar' ? barCats : aperitivoCats).map(cat =>
+        (mainTab === 'bar' ? barCats : kitchenCats).map(cat =>
           e('button', {
             key: cat,
             onClick: () => setSubCategory(cat),
