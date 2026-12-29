@@ -192,6 +192,35 @@ const RESERVE_TEXT = {
 // Legal note for dishes containing a frozen ingredient (marked with * in the dish name)
 const FROZEN_NOTE = { it: "* Prodotto surgelato all'origine", en: '* Deep-frozen product', es: '* Producto ultracongelado', fr: '* Produit surgelé', de: '* Tiefkühlprodukt', pt: '* Produto ultracongelado', zh: '* 速冻产品', ja: '* 冷凍食品' };
 
+// One-day hotel kitchen menu: replaces the kitchen sections on this date only (Rome time).
+// Preview on any day by adding ?anteprima=31-12 to the address.
+const ONE_DAY = {
+  date: '2026-12-31',
+  key: 'one_day',
+  title: { it: 'Menu 31 dicembre', en: '31 December Menu', es: 'Menú 31 de diciembre', fr: 'Menu du 31 décembre', de: 'Menü 31. Dezember', zh: '12月31日菜单', ja: '12月31日のメニュー', pt: 'Menu 31 de dezembro' },
+  note: {
+    it: "Tutti i piatti di questo menu sono preparati con prodotti surgelati all'origine.",
+    en: 'All dishes on this menu are prepared with products frozen at origin.',
+    es: 'Todos los platos de este menú se preparan con productos congelados en origen.',
+    fr: "Tous les plats de ce menu sont préparés avec des produits surgelés à l'origine.",
+    de: 'Alle Gerichte dieses Menüs werden mit tiefgekühlt gelieferten Produkten zubereitet.',
+    zh: '本菜单所有菜品均使用原产速冻食材制作。',
+    ja: 'このメニューの料理はすべて、製造元で冷凍された食材を使用しています。',
+    pt: 'Todos os pratos deste menu são preparados com produtos congelados na origem.'
+  },
+  items: [
+    { id: 311201, price: 10, allergens: ['gluten', 'eggs', 'dairy'], image: '', name: { it: 'Ravioli ricotta e spinaci al pomodoro e basilico', en: 'Ricotta and spinach ravioli with tomato and basil', es: 'Raviolis de ricotta y espinacas con tomate y albahaca', fr: 'Ravioli ricotta et épinards, tomate et basilic', de: 'Ravioli mit Ricotta und Spinat, Tomate und Basilikum', zh: '里科塔奶酪菠菜意式饺子配番茄罗勒', ja: 'リコッタとほうれん草のラビオリ、トマトとバジル', pt: 'Ravioli de ricotta e espinafres com tomate e manjericão' } },
+    { id: 311202, price: 10, allergens: ['gluten', 'eggs', 'dairy'], image: '', name: { it: 'Parmigiana di melanzane', en: 'Aubergine parmigiana', es: 'Parmigiana de berenjenas', fr: "Parmigiana d'aubergines", de: 'Auberginen-Parmigiana', zh: '意式焗茄子', ja: '茄子のパルミジャーナ', pt: 'Parmigiana de beringela' } },
+    { id: 311203, price: 14, allergens: ['gluten', 'eggs', 'dairy'], image: '', name: { it: 'Polpette di manzo al pomodoro', en: 'Beef meatballs in tomato sauce', es: 'Albóndigas de ternera en salsa de tomate', fr: 'Boulettes de bœuf à la sauce tomate', de: 'Rinderhackbällchen in Tomatensauce', zh: '番茄牛肉丸', ja: '牛肉のポルペッテ、トマトソース', pt: 'Almôndegas de vaca em molho de tomate' } },
+    { id: 311204, price: 14, allergens: ['molluscs'], image: '', name: { it: 'Seppie con piselli', en: 'Cuttlefish with peas', es: 'Sepia con guisantes', fr: 'Seiches aux petits pois', de: 'Sepia mit Erbsen', zh: '墨鱼配豌豆', ja: 'コウイカとグリーンピース', pt: 'Chocos com ervilhas' } }
+  ]
+};
+CATEGORY_NAMES[ONE_DAY.key] = ONE_DAY.title;
+const isOneDay = () => new URLSearchParams(location.search).get('anteprima') === '31-12'
+  || new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' }) === ONE_DAY.date;
+// Without an admin override: Sundays and the one-day menu date are hotel days
+const isAutoHotelDay = () => isOneDay() || new Date().getDay() === 0;
+
 // Portuguese: where a text has no Portuguese yet, show the English one instead of the Italian
 const fillPt = (x) => {
   if (Array.isArray(x)) { x.forEach(fillPt); return x; }
@@ -591,7 +620,8 @@ function App() {
   const [coperto, setCoperto] = useState(null);
   const [hotelMode, setHotelMode] = useState(false);
 
-  const kitchenCats = ['appetizers', 'primi', 'secondi', 'contorni', 'dessert'];
+  const oneDayActive = hotelMode && isOneDay();
+  const kitchenCats = oneDayActive ? [ONE_DAY.key] : ['appetizers', 'primi', 'secondi', 'contorni', 'dessert'];
   const barCats = ['softdrinks', 'wine', 'beer', 'cocktails', 'spirits', 'amari', 'caffetteria'];
 
   const [nowTick, setNowTick] = useState(0);
@@ -664,7 +694,7 @@ function App() {
           // Follow the active mode: hotel (sunday) menu or Borgo (default) menu,
           // honouring the admin override set from the main menu page.
           const ov = data.menu_override;
-          const isSunday = ov === 'sunday' ? true : ov === 'default' ? false : new Date().getDay() === 0;
+          const isSunday = ov === 'sunday' ? true : ov === 'default' ? false : isAutoHotelDay();
           const modeKey = isSunday ? 'sunday' : 'default';
           setHotelMode(isSunday);
           let menu;
@@ -683,8 +713,8 @@ function App() {
         }
       } catch (error) {
         console.error('Error loading menu:', error);
-        // Offline fallback: no override available, so Sunday = hotel menu
-        const isSun = new Date().getDay() === 0;
+        // Offline fallback: no override available, so use the automatic hotel days
+        const isSun = isAutoHotelDay();
         setHotelMode(isSun);
         setMenuData(fillPt(isSun ? sundayMenu : defaultMenu));
       } finally {
@@ -703,11 +733,11 @@ function App() {
 
   useEffect(() => {
     if (mainTab === 'kitchen' && !kitchenCats.includes(subCategory)) {
-      setSubCategory('appetizers');
+      setSubCategory(kitchenCats[0]);
     } else if (mainTab === 'bar' && !barCats.includes(subCategory)) {
       setSubCategory('softdrinks');
     }
-  }, [mainTab]);
+  }, [mainTab, oneDayActive]);
 
 
   useEffect(() => {
@@ -718,7 +748,7 @@ function App() {
 
   if (isLoading || !menuData) return null;
 
-  const currentItems = menuData[subCategory] || [];
+  const currentItems = subCategory === ONE_DAY.key ? ONE_DAY.items : (menuData[subCategory] || []);
 
   const theme = {
     bg: 'linear-gradient(135deg, #fff8f5 0%, #fff 100%)',
@@ -873,6 +903,7 @@ function App() {
         e('span', { style: { flex: 1, height: '1px', backgroundImage: 'linear-gradient(to right, ' + theme.navBorder + ' 50%, transparent 50%)', backgroundSize: '8px 1px' }})
       ),
 
+      subCategory === ONE_DAY.key && e('p', { style: { margin: '0 4px 8px', fontSize: '13px', color: '#4a5568', fontStyle: 'italic', lineHeight: '1.5' }}, ONE_DAY.note[lang] || ONE_DAY.note.it),
       renderCoperto(3),
       e('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' }},
         currentItems.map((item) => item.type === 'subcategory' ? renderSubHeader(item) : renderItemCard(item))
